@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Glasses - Trang chủ</title>
+  <link rel="stylesheet" href="styles/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: #f9fafc;
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: #ffffffcc;
+      backdrop-filter: blur(6px);
+      border-bottom: 1px solid #eee;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: #1a73e8;
+    }
+    .nav-links a {
+      margin-left: 1.5rem;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover {
+      color: #1a73e8;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4rem 2rem;
+      background: linear-gradient(135deg, #e8f0fe, #ffffff);
+    }
+    .hero-content {
+      max-width: 1100px;
+      margin: auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 2rem;
+    }
+    .hero-text {
+      flex: 1 1 480px;
+    }
+    .hero-text h2 {
+      font-size: 2.4rem;
+      color: #1a73e8;
+      margin-bottom: 0.6rem;
+    }
+    .hero-text p {
+      font-size: 1.1rem;
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+    }
+    .btn-group button {
+      padding: 0.8rem 1.4rem;
+      border: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      cursor: pointer;
+      margin-right: 0.8rem;
+      transition: transform 0.2s;
+    }
+    .primary-btn {
+      background: #1a73e8;
+      color: #fff;
+    }
+    .secondary-btn {
+      background: #f1f3f4;
+      color: #222;
+    }
+    .btn-group button:hover {
+      transform: scale(1.05);
+    }
+
+    .hero-img {
+      flex: 1 1 350px;
+      text-align: center;
+      font-size: 4rem;
+      line-height: 1.2;
+    }
+
+    /* Features */
+    .features {
+      text-align: center;
+      padding: 4rem 2rem;
+      background: #fff;
+    }
+    .features h3 {
+      font-size: 1.8rem;
+      color: #1a73e8;
+      margin-bottom: 2rem;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      max-width: 1100px;
+      margin: auto;
+    }
+    .feature-card {
+      background: #f9fafc;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .feature-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 14px rgba(0,0,0,0.1);
+    }
+    .feature-card h4 {
+      margin-top: 1rem;
+      color: #1a73e8;
+    }
+    .feature-card p {
+      font-size: 0.95rem;
+      color: #555;
+      line-height: 1.5;
+    }
+    .feature-emoji {
+      font-size: 2.5rem;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      background: #f1f3f4;
+      color: #444;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <h1 class="logo" onclick="window.location.href='index.html'">👓 AI Glasses</h1>
+      <div class="nav-links">
+        <a href="capture.html">🎥 Dùng Camera</a>
+        <a href="upload.html">🖼️ Tải Ảnh Lên</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-text">
+        <h2>Trợ lý thị giác thông minh</h2>
+        <p>Ứng dụng AI giúp nhận diện khuôn mặt, vật thể và mô tả khung cảnh một cách tự nhiên — mang lại khả năng “nhìn thấy” thế giới qua ngôn ngữ.</p>
+        <div class="btn-group">
+          <button class="primary-btn" onclick="window.location.href='capture.html'">🎥 Dùng Camera</button>
+          <button class="secondary-btn" onclick="window.location.href='upload.html'">🖼️ Tải Ảnh Lên</button>
+        </div>
+      </div>
+      <div class="hero-img">
+        🤖<br/>🌍<br/>💡
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="features">
+    <h3>Tính năng nổi bật</h3>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-emoji">👁️</div>
+        <h4>Nhận diện hình ảnh</h4>
+        <p>Phân tích khuôn mặt, vật thể và cảnh vật theo thời gian thực với độ chính xác cao.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-emoji">🗣️</div>
+        <h4>Mô tả bằng ngôn ngữ</h4>
+        <p>Sinh ra mô tả tự nhiên giúp người khiếm thị hiểu được nội dung hình ảnh hoặc khung cảnh.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-emoji">😊</div>
+        <h4>Phân tích cảm xúc</h4>
+        <p>Nhận diện biểu cảm khuôn mặt để hiểu tâm trạng và phản ứng cảm xúc của con người.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-emoji">📊</div>
+        <h4>Phân tích & Lưu trữ</h4>
+        <p>Theo dõi sự thay đổi cảm xúc theo thời gian và biểu diễn trực quan bằng biểu đồ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 <strong>AI Glasses</strong> | Made with ❤️ by Team Vision</p>
+  </footer>
+</body>
+</html>

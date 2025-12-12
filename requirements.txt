@@ -1,0 +1,10 @@
+Flask==3.0.3
+Flask-Cors==4.0.0
+torch
+transformers
+Pillow
+opencv-python
+ultralytics
+gTTS
+numpy
+

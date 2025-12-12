@@ -1,0 +1,187 @@
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dùng Camera - AI Glasses</title>
+  <link rel="stylesheet" href="styles/capture.css" />
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      margin: 0;
+      background: linear-gradient(135deg, #e9f0ff, #f5f8ff);
+      color: #222;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #1e2a5e;
+      color: white;
+      padding: 15px 50px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .logo:hover {
+      color: #6ec1e4;
+    }
+
+    .nav-links a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      font-weight: 500;
+      transition: 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #6ec1e4;
+    }
+
+    .camera-section {
+      flex: 1;
+      text-align: center;
+      padding: 40px 20px;
+    }
+
+    .camera-section h2 {
+      font-size: 2rem;
+      margin-bottom: 30px;
+      color: #1e2a5e;
+    }
+
+    .camera-container {
+      display: inline-block;
+      position: relative;
+      background: white;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    video {
+      width: 480px;
+      height: 360px;
+      border-radius: 10px;
+      background: #000;
+      object-fit: cover;
+    }
+
+    #capture-btn {
+      display: block;
+      margin: 15px auto 0;
+      background: #1e2a5e;
+      color: white;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    #capture-btn:hover {
+      background: #6ec1e4;
+    }
+
+    .loading {
+      font-size: 1.2rem;
+      color: #1e2a5e;
+      margin-top: 25px;
+      animation: pulse 1.5s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .result-box {
+      margin-top: 30px;
+      padding: 25px;
+      background: white;
+      border-radius: 15px;
+      max-width: 600px;
+      margin-inline: auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+      text-align: left;
+    }
+
+    .result-box h3 {
+      text-align: center;
+      color: #1e2a5e;
+    }
+
+    .preview-container {
+      text-align: center;
+      margin-bottom: 15px;
+    }
+
+    #preview {
+      max-width: 100%;
+      border-radius: 10px;
+      border: 2px solid #eee;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 15px;
+      font-size: 0.9rem;
+      color: #666;
+      background: #f8f9fc;
+      border-top: 1px solid #ddd;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <h1 class="logo" onclick="window.location.href='index.html'">👓 AI Glasses</h1>
+    <div class="nav-links">
+      <a href="index.html">🏠 Trang chủ</a>
+      <a href="upload.html">🖼️ Tải Ảnh</a>
+    </div>
+  </nav>
+
+  <section class="camera-section">
+    <h2>🎥 Nhận diện bằng Camera</h2>
+
+    <div class="camera-container">
+      <video id="camera" autoplay playsinline muted></video>
+      <button id="capture-btn">▶️ Bắt đầu giám sát</button>
+    </div>
+
+    <div id="loading" class="loading hidden">⏳ Đang phân tích ảnh...</div>
+
+    <div id="result" class="result-box hidden">
+      <h3>📋 Ảnh mới nhất & Kết quả</h3>
+
+      <div class="preview-container">
+        <img id="preview" alt="Ảnh chụp mới nhất" />
+      </div>
+
+      <p><b>🧠 Mô tả:</b> <span id="caption"></span></p>
+      <p><b>⚠️ Cảnh báo:</b> <span id="alert"></span></p>
+
+      <p><b>🔊 Âm thanh:</b></p>
+      <audio id="audio" controls></audio>
+    </div>
+  </section>
+
+  <footer>© 2025 AI Glasses | Phân tích trực tiếp từ camera</footer>
+
+  <script src="scripts/capture.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tải Ảnh Lên - AI Glasses</title>
+  <link rel="stylesheet" href="styles/upload.css" />
+  <style>
+    /* 🌐 Reset + layout */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg, #e9f0ff, #f5f8ff);
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* 🧭 Navbar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #1e2a5e;
+  color: white;
+  padding: 15px 50px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.logo:hover { color: #6ec1e4; }
+
+.nav-links a {
+  color: white;
+  text-decoration: none;
+  margin-left: 20px;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+.nav-links a:hover { color: #6ec1e4; }
+
+/* 🖼️ Upload section */
+.upload-section {
+  flex: 1;
+  text-align: center;
+  padding: 50px 20px;
+}
+
+.upload-section h2 {
+  font-size: 2rem;
+  color: #1e2a5e;
+}
+
+.upload-section p {
+  color: #444;
+  margin-bottom: 25px;
+}
+
+/* 📤 Upload box */
+.upload-box {
+  display: inline-block;
+  background: #fff;
+  border: 2px dashed #6ec1e4;
+  border-radius: 15px;
+  padding: 40px 60px;
+  cursor: pointer;
+  transition: 0.3s;
+  color: #1e2a5e;
+  font-weight: 500;
+}
+
+.upload-box:hover {
+  background: #e7f4ff;
+  border-color: #1e2a5e;
+}
+
+.upload-box input {
+  display: none;
+}
+
+/* 🖼️ Preview */
+.preview-container {
+  margin-top: 30px;
+}
+
+#preview {
+  max-width: 100%;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+}
+
+/* ⏳ Loading */
+.loading {
+  font-size: 1.1rem;
+  color: #1e2a5e;
+  margin-top: 25px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.5; }
+  50% { opacity: 1; }
+}
+
+/* 📋 Result */
+.result-box {
+  margin-top: 30px;
+  padding: 25px;
+  background: white;
+  border-radius: 15px;
+  max-width: 600px;
+  margin-inline: auto;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+  text-align: left;
+}
+
+.result-box h3 {
+  text-align: center;
+  color: #1e2a5e;
+}
+
+.hidden { display: none; }
+
+/* 🦶 Footer */
+footer {
+  text-align: center;
+  padding: 15px;
+  font-size: 0.9rem;
+  color: #666;
+  background: #f8f9fc;
+  border-top: 1px solid #ddd;
+}
+
+  </style>
+</head>
+<body>
+  <!-- 🧭 Thanh điều hướng -->
+  <nav class="navbar">
+    <h1 class="logo" onclick="window.location.href='index.html'">👓 AI Glasses</h1>
+    <div class="nav-links">
+      <a href="index.html">🏠 Trang chủ</a>
+      <a href="capture.html">🎥 Dùng Camera</a>
+    </div>
+  </nav>
+
+  <!-- 🖼️ Phần tải ảnh -->
+  <section class="upload-section">
+    <h2>🖼️ Phân tích ảnh tải lên</h2>
+    <p>Chọn ảnh để hệ thống mô tả và đọc nội dung bằng âm thanh</p>
+
+    <label class="upload-box" for="upload-input">
+      <span>📤 Chọn ảnh từ thiết bị</span>
+      <input type="file" id="upload-input" accept="image/*" />
+    </label>
+
+    <div class="preview-container hidden">
+      <img id="preview" alt="Ảnh xem trước" />
+    </div>
+
+    <div id="loading" class="loading hidden">⏳ Đang phân tích ảnh...</div>
+
+    <div id="result" class="result-box hidden">
+      <h3>📋 Kết quả phân tích</h3>
+      <p><b>🧠 Caption:</b> <span id="caption"></span></p>
+      <p><b>⚠️ Cảnh báo:</b> <span id="alert"></span></p>
+      <p><b>🔊 Âm thanh:</b></p>
+      <audio id="audio" controls></audio>
+    </div>
+  </section>
+
+  <footer>© 2025 AI Glasses | Phân tích ảnh bằng trí tuệ nhân tạo</footer>
+
+  <script src="scripts/upload.js"></script>
+  <script>
+    // Hiển thị ảnh xem trước
+    const input = document.getElementById("upload-input");
+    const preview = document.getElementById("preview");
+    const container = document.querySelector(".preview-container");
+
+    input.addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        preview.src = ev.target.result;
+        container.classList.remove("hidden");
+      };
+      reader.readAsDataURL(file);
+    });
+  </script>
+</body>
+</html>
